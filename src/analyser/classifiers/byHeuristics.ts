@@ -1,5 +1,5 @@
 import pcre from '../../program/utils/pcre.js';
-import { LanguagesScema } from '../../types/schema.js';
+import { LanguagesSchema } from '../../types/schema.js';
 import * as T from '../../types/types.js';
 import byFilename from './byFilename.js';
 import byModeline from './byModeline.js';
@@ -30,7 +30,7 @@ export default function byHeuristics(
 	file: T.VirtualFile,
 	candidateLanguages: string[],
 	heuristicsData: any,
-	langData: LanguagesScema,
+	langData: LanguagesSchema,
 	opts: T.Options
 ): string[] {
 	// Parse heuristics if applicable

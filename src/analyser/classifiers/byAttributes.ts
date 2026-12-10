@@ -1,7 +1,7 @@
-import { LanguagesScema } from '../../types/schema.js';
+import { LanguagesSchema } from '../../types/schema.js';
 import * as T from '../../types/types.js';
 
-export default function byAttributes(file: T.VirtualFile, langData: LanguagesScema): string[] {
+export default function byAttributes(file: T.VirtualFile, langData: LanguagesSchema): string[] {
 	// Check manual override from gitattributes or explicit language metadata
 	const requestedLang = file.attributes?.language;
 	if (!requestedLang) return [];

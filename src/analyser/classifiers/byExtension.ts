@@ -1,5 +1,5 @@
 import { getFileExtension } from '../../program/fs/normalisedPath.js';
-import { LanguagesScema } from '../../types/schema.js';
+import { LanguagesSchema } from '../../types/schema.js';
 import * as T from '../../types/types.js';
 
 interface ExtensionEntry {
@@ -16,13 +16,13 @@ interface ExtensionIndex {
 	other: ExtensionEntry[];
 }
 
-const extensionIndexes = new WeakMap<LanguagesScema, ExtensionIndex>();
+const extensionIndexes = new WeakMap<LanguagesSchema, ExtensionIndex>();
 
 function isComplexExt(ext: string): boolean {
 	return /\..+\./.test(ext);
 }
 
-function getExtensionIndex(langData: LanguagesScema): ExtensionIndex {
+function getExtensionIndex(langData: LanguagesSchema): ExtensionIndex {
 	let index = extensionIndexes.get(langData);
 	if (index) return index;
 	index = { byExtension: new Map(), other: [] };
@@ -44,7 +44,7 @@ function getExtensionIndex(langData: LanguagesScema): ExtensionIndex {
 	return index;
 }
 
-export default function byExtension(file: T.VirtualFile, langData: LanguagesScema): string[] {
+export default function byExtension(file: T.VirtualFile, langData: LanguagesSchema): string[] {
 	// Check if extension is a match
 	const extension = file.extension ?? getFileExtension(file.path);
 	if (!extension) return [];

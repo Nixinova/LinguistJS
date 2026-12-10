@@ -1,11 +1,11 @@
 import Path from 'node:path';
-import { LanguagesScema } from '../../types/schema.js';
+import { LanguagesSchema } from '../../types/schema.js';
 import * as T from '../../types/types.js';
 
-const filenameIndexes = new WeakMap<LanguagesScema, Map<string, string[]>>();
+const filenameIndexes = new WeakMap<LanguagesSchema, Map<string, string[]>>();
 
 /** Map each lowercased filename to the languages using it, in language order. */
-function getFilenameIndex(langData: LanguagesScema): Map<string, string[]> {
+function getFilenameIndex(langData: LanguagesSchema): Map<string, string[]> {
 	let index = filenameIndexes.get(langData);
 	if (index) return index;
 	index = new Map();
@@ -20,7 +20,7 @@ function getFilenameIndex(langData: LanguagesScema): Map<string, string[]> {
 	return index;
 }
 
-export default function byFilename(file: T.VirtualFile, langData: LanguagesScema): string[] {
+export default function byFilename(file: T.VirtualFile, langData: LanguagesSchema): string[] {
 	const filename = Path.basename(file.path).toLowerCase();
 	// Check if filename is a match
 	return [...(getFilenameIndex(langData).get(filename) ?? [])];

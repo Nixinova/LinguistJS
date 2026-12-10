@@ -1,13 +1,13 @@
-import { LanguagesScema } from '../../types/schema.js';
+import { LanguagesSchema } from '../../types/schema.js';
 import * as T from '../../types/types.js';
 
 const modelineRegex = /-\*-|(?:syntax|filetype|ft)\s*=/;
 
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const modelineMatchers = new WeakMap<LanguagesScema, Array<{ lang: string; regexes: RegExp[] }>>();
+const modelineMatchers = new WeakMap<LanguagesSchema, Array<{ lang: string; regexes: RegExp[] }>>();
 
-function getModelineMatchers(langData: LanguagesScema) {
+function getModelineMatchers(langData: LanguagesSchema) {
 	let matchers = modelineMatchers.get(langData);
 	if (matchers) return matchers;
 	const toRegex = (name: string) => new RegExp(`\\b${escapeRegExp(name.toLowerCase())}(?![\\w#+*]|-\\*-)`);
@@ -19,7 +19,7 @@ function getModelineMatchers(langData: LanguagesScema) {
 	return matchers;
 }
 
-export default function byModeline(file: T.VirtualFile, langData: LanguagesScema, opts: T.Options): string[] {
+export default function byModeline(file: T.VirtualFile, langData: LanguagesSchema, opts: T.Options): string[] {
 	if (!opts.checkModeline || opts.quick) return [];
 	const firstLine = file.firstLine;
 	// Check modeline declaration

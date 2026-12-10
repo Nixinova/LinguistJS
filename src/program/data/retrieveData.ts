@@ -1,9 +1,9 @@
 import YAML from 'js-yaml';
-import { HeuristicsSchema, LanguagesScema, VendorSchema } from '../../types/schema.js';
+import { HeuristicsSchema, LanguagesSchema, VendorSchema } from '../../types/schema.js';
 import { loadFile } from './loadDataFiles.js';
 
 type LoadedData = {
-	langData: LanguagesScema;
+	langData: LanguagesSchema;
 	heuristicsData: HeuristicsSchema;
 	vendorPaths: string[];
 };
@@ -14,7 +14,7 @@ async function initRetrieveData(offline: boolean): Promise<void> {
 	// Only load the data on mount
 	if (data) return;
 
-	const langData = (await loadFile('languages.yml', offline).then(YAML.load)) as LanguagesScema;
+	const langData = (await loadFile('languages.yml', offline).then(YAML.load)) as LanguagesSchema;
 	const vendorData = (await loadFile('vendor.yml', offline).then(YAML.load)) as VendorSchema;
 	const docData = (await loadFile('documentation.yml', offline).then(YAML.load)) as VendorSchema;
 	const heuristicsData = (await loadFile('heuristics.yml', offline).then(YAML.load)) as HeuristicsSchema;

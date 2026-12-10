@@ -1,6 +1,6 @@
 import { Category, Language } from './types.js'
 
-export interface LanguagesScema {
+export interface LanguagesSchema {
 	[name: string]: {
 		language_id: number
 		fs_name?: Language

@@ -1,4 +1,4 @@
-import { LanguagesScema } from '../../types/schema.js';
+import { LanguagesSchema } from '../../types/schema.js';
 import * as T from '../../types/types.js';
 
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -9,9 +9,9 @@ const categoryPriority: Record<string, number> = {
 	data: 3,
 };
 
-const interpreterMatchers = new WeakMap<LanguagesScema, Array<{ lang: string; regexes: RegExp[] }>>();
+const interpreterMatchers = new WeakMap<LanguagesSchema, Array<{ lang: string; regexes: RegExp[] }>>();
 
-function getInterpreterMatchers(langData: LanguagesScema) {
+function getInterpreterMatchers(langData: LanguagesSchema) {
 	let matchers = interpreterMatchers.get(langData);
 	if (matchers) return matchers;
 	matchers = Object.entries(langData).map(([lang, data]) => ({
@@ -22,7 +22,7 @@ function getInterpreterMatchers(langData: LanguagesScema) {
 	return matchers;
 }
 
-export default function byShebang(file: T.VirtualFile, langData: LanguagesScema, opts: T.Options): string[] {
+export default function byShebang(file: T.VirtualFile, langData: LanguagesSchema, opts: T.Options): string[] {
 	if (!opts.checkShebang || opts.quick) return [];
 	const firstLine = file.firstLine;
 	if (!firstLine || !firstLine.startsWith('#!')) return [];

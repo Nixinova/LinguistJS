@@ -1,4 +1,4 @@
-import type { LanguagesScema } from './schema.js'
+import type { LanguagesSchema } from './schema.js'
 
 export type LanguageResult = string | null
 export type Language = string
@@ -7,7 +7,7 @@ export type FilePath = string
 export type Bytes = Integer
 export type Integer = number
 
-export type LanguageMetadata = LanguagesScema[string]
+export type LanguageMetadata = LanguagesSchema[string]
 
 export type RelFile = string & {}
 export type AbsFile = string & {}

@@ -1,4 +1,4 @@
-import { LanguagesScema } from '../../types/schema.js';
+import { LanguagesSchema } from '../../types/schema.js';
 import createYielder from '../../program/utils/yieldToEventLoop.js';
 import * as T from '../../types/types.js';
 import byAttributes from '../classifiers/byAttributes.js';
@@ -19,7 +19,7 @@ function dedupeClassifications(classifications: string[]): string[] {
 	return ordered;
 }
 
-export async function classifyFiles(files: T.VirtualFile[], langData: LanguagesScema, opts: T.Options): Promise<Record<string, string[]>> {
+export async function classifyFiles(files: T.VirtualFile[], langData: LanguagesSchema, opts: T.Options): Promise<Record<string, string[]>> {
 	const classifications: Record<string, string[]> = {};
 	const yieldToEventLoop = createYielder();
 	for (const file of files) {

@@ -1,4 +1,4 @@
-import { LanguagesScema } from '../types/schema.js';
+import { LanguagesSchema } from '../types/schema.js';
 import * as T from '../types/types.js';
 import { aggregateResults } from './pipeline/aggregate.js';
 import { classifyFiles } from './pipeline/classify.js';
@@ -8,7 +8,7 @@ import { normaliseFiles } from './pipeline/normalise.js';
 
 export default async function analyseVirtualFiles(
 	files: T.VirtualFile[],
-	langData: LanguagesScema,
+	langData: LanguagesSchema,
 	heuristicsData: unknown,
 	opts: T.Options
 ): Promise<T.Results> {
